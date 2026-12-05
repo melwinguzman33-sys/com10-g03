@@ -1,0 +1,91 @@
+C:\Users\USUARIO>whoami & hostname & echo %date% %time%
+scarly\melwin
+SCARLY
+sáb 05/12/2026 14:22:21,38
+
+C:\Users\USUARIO>gpresult /r /scope user
+
+Herramienta de resultados para la Directiva de grupos del
+sistema operativo Microsoft (R) Windows (R) v2.0
+© Microsoft Corporation. Todos los derechos reservados.
+
+Creado el ‎5/‎12/‎2026 a las 2:22:23 p. m.
+
+
+
+RSOP datos para SCARLY\MELWIN en SCARLY : modo de inicio de sesión
+-------------------------------------------------------------------
+
+Configuración del sistema operativo: Estación de trabajo independiente
+Versión del sistema operativo:       10.0.26300
+Nombre de sitio:                   n/a
+Perfil móvil:             n/a
+Perfil local:                        C:\Users\USUARIO
+¿Conectado a un vínculo de baja velocidad?: No
+
+
+CONFIGURACIÓN DE USUARIO
+-------------------------
+    
+    Última vez que se aplicó la Directiva de grupo: 5/12/2026 a las 7:47:07 a. m.
+    Directivas de grupo aplicadas desden/a
+    Umbral del vínculo de baja velocidad de las Directivas de grupo:500 kbps
+    Nombre de dominio:                   DESKTOP-UI2UI4L
+    Tipo de dominio:                     WindowsNT 4
+    
+    Objetos de directiva de grupo aplicados
+    ----------------------------------------
+        n/a
+
+    Los objetos GPO siguientes no se aplicaron porque fueron filtrados
+    -------------------------------------------------------------------
+        Directiva de grupo local
+            Filtrar:  No aplicado (vacío)
+
+    El usuario es parte de los siguientes Grupos de seguridad
+    ---------------------------------------------------------
+        Ninguno
+        Everyone
+        Cuenta local y miembro del grupo de administradores
+        Administradores
+        Usuarios
+        NT AUTHORITY\INTERACTIVE
+        CONSOLE LOGON
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        Cuenta local
+        LOCAL
+        NTLM Authentication
+        High Mandatory Level
+
+C:\Users\USUARIO>whoami /groups
+
+INFORMACIÓN DE GRUPO
+--------------------
+
+Nombre de grupo                                                  Tipo           SID          Atributos                                                               
+================================================================ ============== ============ ========================================================================
+Everyone                                                         Grupo conocido S-1-1-0      Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\Cuenta local y miembro del grupo de administradores Grupo conocido S-1-5-114    Grupo usado solo para denegar                                           
+BUILTIN\Administradores                                          Alias          S-1-5-32-544 Grupo usado solo para denegar                                           
+BUILTIN\Usuarios                                                 Alias          S-1-5-32-545 Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\INTERACTIVE                                         Grupo conocido S-1-5-4      Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+CONSOLE LOGON                                                    Grupo conocido S-1-2-1      Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\Authenticated Users                                 Grupo conocido S-1-5-11     Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\This Organization                                   Grupo conocido S-1-5-15     Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\Cuenta local                                        Grupo conocido S-1-5-113    Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+LOCAL                                                            Grupo conocido S-1-2-0      Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+NT AUTHORITY\NTLM Authentication                                 Grupo conocido S-1-5-64-10  Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
+Mandatory Label\Medium Mandatory Level                           Etiqueta       S-1-16-8192
+
+C:\Users\USUARIO>net accounts
+Tiempo antes del cierre forzado:                  Nunca
+Duración mín. de contraseña (días):               0
+Duración máx. de contraseña (días):               42
+Longitud mínima de contraseña:                    0
+Duración del historial de contraseñas:            Ninguna
+Umbral de bloqueo:                                10
+Duración de bloqueo (minutos):                    10
+Ventana de obs. de bloqueo (minutos):             10
+Rol del servidor:                                 ESTACION DE TRABAJO
+Se ha completado el comando correctamente.

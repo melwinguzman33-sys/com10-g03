@@ -1,0 +1,39 @@
+melwin@com10-g03:~$ whoami; hostname; TZ=America/Bogota date
+melwin
+com10-g03
+Sat Dec  5 02:17:17 PM -05 2026
+melwin@com10-g03:~$ # Hallazgo creado a propósito: archivo con escritura para otros (o+w) en el área de g01
+melwin@com10-g03:~$ sudo -u est01 bash -c 'echo nota > /srv/datos/grupos/g01/notas.txt; chmod o+w /srv/datos/grupos/g01/notas.txt'; sudo ls -l /srv/datos/grupos/g01/notas.txt
+[sudo] password for melwin: 
+-rw-rw--w-+ 1 est01 g01 5 Dec  5 14:17 /srv/datos/grupos/g01/notas.txt
+melwin@com10-g03:~$ # Auditoría ANTES de corregir
+melwin@com10-g03:~$ sudo bash /usr/local/sbin/auditoria.sh
+Resumen: o+w=1 suid=0 sudo=0 acl/cuentas=0
+melwin@com10-g03:~$ # Corrección: se quita o+w
+melwin@com10-g03:~$ sudo chmod o-w /srv/datos/grupos/g01/notas.txt; sudo ls -l /srv/datos/grupos/g01/notas.txt
+-rw-rw----+ 1 est01 g01 5 Dec  5 14:17 /srv/datos/grupos/g01/notas.txt
+melwin@com10-g03:~$ # Auditoría DESPUÉS de corregir
+melwin@com10-g03:~$ sudo bash /usr/local/sbin/auditoria.sh; sudo tail -n 30 /var/log/auditoria.log
+Resumen: o+w=0 suid=0 sudo=0 acl/cuentas=0
+===== 2026-12-05 14:17:20 -05 · com10-g03 =====
+--- 1. Escritura para otros (o+w) en /srv/datos ---
+/srv/datos/grupos/g01/notas.txt
+Total: 1
+--- 2. SUID/SGID fuera de la línea base ---
+Total: 0
+--- 3. Cuentas con sudo fuera del grupo de administración ---
+Total: 0
+--- 4. ACL a nombre de usuario, cuentas sin clave o con UID 0 ---
+Total: 0
+Resumen: o+w=1 suid=0 sudo=0 acl/cuentas=0
+===== 2026-12-05 14:17:24 -05 · com10-g03 =====
+--- 1. Escritura para otros (o+w) en /srv/datos ---
+Total: 0
+--- 2. SUID/SGID fuera de la línea base ---
+Total: 0
+--- 3. Cuentas con sudo fuera del grupo de administración ---
+Total: 0
+--- 4. ACL a nombre de usuario, cuentas sin clave o con UID 0 ---
+Total: 0
+Resumen: o+w=0 suid=0 sudo=0 acl/cuentas=0
+melwin@com10-g03:~$

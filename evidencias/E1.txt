@@ -1,0 +1,32 @@
+melwin@com10-g03:~$ whoami; hostname; TZ=America/Bogota date
+melwin
+com10-g03
+Sat Dec  5 02:14:59 PM -05 2026
+melwin@com10-g03:~$ hostnamectl; uptime; df -hT
+ Static hostname: com10-g03
+       Icon name: computer-vm
+         Chassis: vm 🖴
+      Machine ID: 76fd05ba618d4b53b7a5a06ed13e845c
+         Boot ID: cb544638f4dc4a3ca45b91c50a65ff2e
+  Virtualization: oracle
+Operating System: Ubuntu 24.04.5 LTS
+          Kernel: Linux 6.8.0-149-generic
+    Architecture: x86-64
+ Hardware Vendor: innotek GmbH
+  Hardware Model: VirtualBox
+Firmware Version: VirtualBox
+   Firmware Date: Fri 2006-12-01
+    Firmware Age: 20y 4d
+ 14:15:00 up 6 min,  1 user,  load average: 1.21, 1.40, 0.79
+Filesystem                           Type      Size  Used Avail Use% Mounted on
+tmpfs                                tmpfs     390M  4.1M  386M   2% /run
+efivarfs                             efivarfs  256K   60K  192K  24% /sys/firmware/efi/efivars
+/dev/mapper/vg_sistema-lv_root       ext4       24G  3.6G   19G  16% /
+tmpfs                                tmpfs     2.0G     0  2.0G   0% /dev/shm
+tmpfs                                tmpfs     5.0M     0  5.0M   0% /run/lock
+/dev/mapper/vg_datos-lv_datos        ext4       47G  1.6G   44G   4% /srv/datos
+/dev/mapper/vg_respaldo-lv__respaldo ext4      113G  206M  107G   1% /mnt/respaldo
+/dev/sda2                            ext4      2.0G  139M  1.7G   8% /boot
+/dev/sda1                            vfat     1022M  4.1M 1018M   1% /boot/efi
+tmpfs                                tmpfs     390M   16K  390M   1% /run/user/1000
+melwin@com10-g03:~$

@@ -1,0 +1,18 @@
+melwin@com10-g03:~$ whoami; hostname; TZ=America/Bogota date
+melwin
+com10-g03
+Sat Dec  5 02:15:44 PM -05 2026
+melwin@com10-g03:~$ getent group sudo grp_docentes grp_estudiantes grp_datos grp_respaldo g01 g02; id melwin docente01 est01 est03 svc_respaldo
+sudo:x:27:melwin
+grp_docentes:x:2004:docente01
+grp_estudiantes:x:2003:cgomez,est01,est02,est03,est04,est05,est06,est07,est08,est09,est10,est11,est12,est13,est14,est15,est16,est17,est18,est19,est20,est21,est22,est23,est24,est25,est26,est27,est28,est29,est30
+grp_datos:x:2001:melwin,cgomez,docente01,est01,est02,est03,est04,est05,est06,est07,est08,est09,est10,est11,est12,est13,est14,est15,est16,est17,est18,est19,est20,est21,est22,est23,est24,est25,est26,est27,est28,est29,est30
+grp_respaldo:x:2002:melwin,svc_respaldo
+g01:x:2101:cgomez,est01,est02
+g02:x:2102:est03,est04
+uid=1000(melwin) gid=1000(melwin) groups=1000(melwin),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd),988(vboxsf),2001(grp_datos),2002(grp_respaldo)
+uid=1002(docente01) gid=1002(docente01) groups=1002(docente01),2001(grp_datos),2004(grp_docentes)
+uid=1003(est01) gid=1003(est01) groups=1003(est01),2001(grp_datos),2003(grp_estudiantes),2101(g01)
+uid=1005(est03) gid=1005(est03) groups=1005(est03),2001(grp_datos),2003(grp_estudiantes),2102(g02)
+uid=996(svc_respaldo) gid=985(svc_respaldo) groups=985(svc_respaldo),2002(grp_respaldo)
+melwin@com10-g03:~$

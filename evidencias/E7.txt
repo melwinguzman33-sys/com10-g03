@@ -1,0 +1,44 @@
+melwin@com10-g03:~$ whoami; hostname; TZ=America/Bogota date
+melwin
+com10-g03
+Sat Dec  5 02:18:45 PM -05 2026
+melwin@com10-g03:~$ sudo bash /usr/local/sbin/respaldo.sh; ls -lh /mnt/respaldo/copias
+respaldo creado: /mnt/respaldo/copias/datos_2026-12-05_1418.tar.gz (52M); copias retenidas: 4
+total 206M
+-rw-r--r-- 1 svc_respaldo grp_respaldo 52M Nov 23 19:29 datos_2026-11-23_1928.tar.gz
+-rw-r--r-- 1 svc_respaldo grp_respaldo 52M Dec  2 20:12 datos_2026-12-02_2010.tar.gz
+-rw-r--r-- 1 svc_respaldo grp_respaldo 52M Dec  5 14:14 datos_2026-12-05_1413.tar.gz
+-rw-r--r-- 1 root         root         52M Dec  5 14:19 datos_2026-12-05_1418.tar.gz
+melwin@com10-g03:~$ C=$(ls -1t /mnt/respaldo/copias/datos_*.tar.gz | head -1); echo "copia a restaurar: $C"
+copia a restaurar: /mnt/respaldo/copias/datos_2026-12-05_1418.tar.gz
+melwin@com10-g03:~$ sudo rm -rf /tmp/restaurar; sudo mkdir -p /tmp/restaurar; sudo tar --acls -xzpf "$C" -C /tmp/restaurar; sudo diff -r /srv/datos /tmp/restaurar/srv/datos && echo "diff: sin diferencias"; sudo getfacl -p /tmp/restaurar/srv/datos/grupos/g01
+diff: sin diferencias
+# file: /tmp/restaurar/srv/datos/grupos/g01
+# owner: root
+# group: g01
+# flags: -s-
+user::rwx
+group::rwx
+group:grp_docentes:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:grp_docentes:r-x
+default:group:g01:rwx
+default:mask::rwx
+default:other::---
+
+melwin@com10-g03:~$ # V9 · contraste: la misma copia restaurada SIN --acls
+melwin@com10-g03:~$ sudo rm -rf /tmp/restaurar_sin; sudo mkdir -p /tmp/restaurar_sin; sudo tar -xzpf "$C" -C /tmp/restaurar_sin; sudo getfacl -p /tmp/restaurar_sin/srv/datos/grupos/g01; sudo ls -ld /tmp/restaurar/srv/datos/grupos/g01 /tmp/restaurar_sin/srv/datos/grupos/g01
+# file: /tmp/restaurar_sin/srv/datos/grupos/g01
+# owner: root
+# group: g01
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+
+drwxrws---  2 root g01 4096 Dec  5 14:17 /tmp/restaurar_sin/srv/datos/grupos/g01
+drwxrws---+ 2 root g01 4096 Dec  5 14:17 /tmp/restaurar/srv/datos/grupos/g01
+melwin@com10-g03:~$

@@ -1,0 +1,95 @@
+melwin@com10-g03:~$ whoami; hostname; TZ=America/Bogota date
+melwin
+com10-g03
+Sat Dec  5 02:15:47 PM -05 2026
+melwin@com10-g03:~$ ls -ld /srv/datos/* /srv/datos/grupos/g01 /srv/datos/grupos/g02; sudo getfacl -p /srv/datos/material /srv/datos/grupos/g01 /srv/datos/entregas /srv/datos/comun
+-rw-------   1 root      root             9216 Dec  2 20:53 /srv/datos/aquota.user
+drwxrwxrwt   2 root      grp_datos        4096 Dec  5 14:15 /srv/datos/comun
+drwxrws--T+  2 docente01 grp_estudiantes  4096 Nov 16 13:35 /srv/datos/entregas
+drwxr-x---  17 root      grp_datos        4096 Nov 16 13:35 /srv/datos/grupos
+drwxrws---+  2 root      g01              4096 Dec  5 14:15 /srv/datos/grupos/g01
+drwxrws---+  2 root      g02              4096 Nov 16 13:35 /srv/datos/grupos/g02
+drwx------   2 root      root            16384 Nov 16 13:14 /srv/datos/lost+found
+drwxrws---+  2 docente01 grp_docentes     4096 Nov 16 13:35 /srv/datos/material
+[sudo] password for melwin: 
+# file: /srv/datos/material
+# owner: docente01
+# group: grp_docentes
+# flags: -s-
+user::rwx
+group::rwx
+group:grp_estudiantes:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:grp_estudiantes:r-x
+default:group:grp_docentes:rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/datos/grupos/g01
+# owner: root
+# group: g01
+# flags: -s-
+user::rwx
+group::rwx
+group:grp_docentes:r-x
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:grp_docentes:r-x
+default:group:g01:rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/datos/entregas
+# owner: docente01
+# group: grp_estudiantes
+# flags: -st
+user::rwx
+group::rwx
+group:grp_docentes:rwx
+mask::rwx
+other::---
+default:user::rwx
+default:group::rwx
+default:group:grp_docentes:rwx
+default:mask::rwx
+default:other::---
+
+# file: /srv/datos/comun
+# owner: root
+# group: grp_datos
+# flags: --t
+user::rwx
+group::rwx
+other::rwx
+
+melwin@com10-g03:~$ # V1 · est03 (grupo g02) intenta escribir en el área de g01
+melwin@com10-g03:~$ sudo -u est03 touch /srv/datos/grupos/g01/prueba.txt
+touch: cannot touch '/srv/datos/grupos/g01/prueba.txt': Permission denied
+melwin@com10-g03:~$ # V2 · est01 (grupo g01) escribe con umask 0022
+melwin@com10-g03:~$ sudo -u est01 bash -c 'umask 0022; echo dato > /srv/datos/grupos/g01/informe.txt'; sudo ls -l /srv/datos/grupos/g01/informe.txt; sudo getfacl -p /srv/datos/grupos/g01/informe.txt
+-rw-rw----+ 1 est01 g01 5 Dec  5 14:15 /srv/datos/grupos/g01/informe.txt
+# file: /srv/datos/grupos/g01/informe.txt
+# owner: est01
+# group: g01
+user::rw-
+group::rwx			#effective:rw-
+group:grp_docentes:r-x		#effective:r--
+group:g01:rwx			#effective:rw-
+mask::rw-
+other::---
+
+melwin@com10-g03:~$ # V3 · docente01 (solo lectura en g01) lee y luego intenta agregar una línea
+melwin@com10-g03:~$ sudo -u docente01 cat /srv/datos/grupos/g01/informe.txt; sudo -u docente01 bash -c 'echo otra >> /srv/datos/grupos/g01/informe.txt'
+dato
+bash: line 1: /srv/datos/grupos/g01/informe.txt: Permission denied
+melwin@com10-g03:~$ # V4 · est01 crea aviso.txt en el directorio común; est02 intenta borrarlo
+melwin@com10-g03:~$ sudo -u est01 touch /srv/datos/comun/aviso.txt; ls -ld /srv/datos/comun; ls -l /srv/datos/comun/aviso.txt; sudo -u est02 rm -f /srv/datos/comun/aviso.txt
+drwxrwxrwt 2 root grp_datos 4096 Dec  5 14:15 /srv/datos/comun
+-rw-rw-r-- 1 est01 est01 0 Dec  5 14:15 /srv/datos/comun/aviso.txt
+rm: cannot remove '/srv/datos/comun/aviso.txt': Operation not permitted
+melwin@com10-g03:~$

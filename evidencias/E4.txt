@@ -1,0 +1,35 @@
+melwin@com10-g03:~$ whoami; hostname; TZ=America/Bogota date
+melwin
+com10-g03
+Sat Dec  5 02:15:55 PM -05 2026
+melwin@com10-g03:~$ getent group sudo; sudo -l -U melwin; sudo -l -U est01; sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication'; sudo chage -l est01
+sudo:x:27:melwin
+[sudo] password for melwin: 
+Matching Defaults entries for melwin on com10-g03:
+    env_reset, mail_badpass, secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin, use_pty
+
+User melwin may run the following commands on com10-g03:
+    (ALL : ALL) ALL
+User est01 is not allowed to run sudo on com10-g03.
+permitrootlogin no
+passwordauthentication yes
+Last password change					: Nov 16, 2026
+Password expires					: Feb 14, 2027
+Password inactive					: never
+Account expires						: never
+Minimum number of days between password change		: 1
+Maximum number of days between password change		: 90
+Number of days of warning before password expires	: 7
+melwin@com10-g03:~$ # Contexto: clave de root bloqueada y política para cuentas nuevas
+melwin@com10-g03:~$ sudo passwd -S root; grep -E '^PASS_(MAX|MIN|WARN)' /etc/login.defs; cat /etc/ssh/sshd_config.d/10-com10-g03.conf
+root L 2026-11-16 0 99999 7 -1
+PASS_MAX_DAYS	90
+PASS_MIN_DAYS	1
+PASS_WARN_AGE	7
+# com10-g03 · Entrega 3 · acceso remoto
+PermitRootLogin no
+PermitEmptyPasswords no
+MaxAuthTries 3
+LoginGraceTime 30
+AllowGroups sudo grp_docentes grp_estudiantes
+melwin@com10-g03:~$

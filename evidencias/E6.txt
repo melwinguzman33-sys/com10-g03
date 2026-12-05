@@ -1,0 +1,43 @@
+melwin@com10-g03:~$ whoami; hostname; TZ=America/Bogota date
+melwin
+com10-g03
+Sat Dec  5 02:18:23 PM -05 2026
+melwin@com10-g03:~$ sudo bash /usr/local/sbin/supervision.sh; journalctl -p err -b --no-pager | tail -n 10
+Supervisión registrada en /var/log/supervision.log (2026-12-05 14:18:26)
+Dec 05 14:09:19 com10-g03 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+Dec 05 14:09:19 com10-g03 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+Dec 05 14:09:19 com10-g03 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.
+melwin@com10-g03:~$ # Última entrada de la bitácora de supervisión
+melwin@com10-g03:~$ sudo tail -n 22 /var/log/supervision.log
+LISTEN 0      50              [::]:445          [::]:*    users:(("smbd",pid=1088,fd=28))
+LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=1046,fd=4)) 
+
+--- 8. Errores del registro desde el último arranque ---
+Líneas de error (prioridad err o superior): 3 → OK
+Dec 05 14:09:19 com10-g03 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* vmwgfx seems to be running on an unsupported hypervisor.
+Dec 05 14:09:19 com10-g03 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* This configuration is likely broken.
+Dec 05 14:09:19 com10-g03 kernel: vmwgfx 0000:00:02.0: [drm] *ERROR* Please switch to a supported graphics device to avoid problems.
+
+--- 9. Último respaldo programado ---
+datos_2026-12-05_1413.tar.gz · 52M · hace 0 día(s) · copias retenidas: 4
+Estado: OK
+NEXT                        LEFT LAST                        PASSED UNIT           ACTIVATES
+Sun 2026-12-06 02:00:00 -05  11h Wed 2026-12-02 20:10:22 -05      - respaldo.timer respaldo.service
+
+--- 10. Cuotas de /srv/datos más cercanas al límite ---
+Cuenta      usado   blando   duro
+docente01  1501M   1900M  2048M
+est03      30724K  450M   500M
+est01      20492K  450M   500M
+est02      4K      450M   500M
+===== fin de la ejecución 14:18:26 =====
+melwin@com10-g03:~$ # Rutinas programadas
+melwin@com10-g03:~$ systemctl list-timers --no-pager supervision.timer auditoria.timer respaldo.timer
+NEXT                             LEFT LAST                        PASSED UNIT              ACTIVATES
+Sun 2026-12-06 02:00:00 -05       11h Wed 2026-12-02 20:10:22 -05      - respaldo.timer    respaldo.service
+Sun 2026-12-06 07:00:00 -05       16h -                                - supervision.timer supervision.service
+Mon 2026-12-07 06:00:00 -05 1 day 15h -                                - auditoria.timer   auditoria.service
+
+3 timers listed.
+Pass --all to see loaded but inactive timers, too.
+melwin@com10-g03:~$

@@ -477,8 +477,6 @@ sistema operativo Microsoft (R) Windows (R) v2.0
 
 Creado el ‎5/‎12/‎2026 a las 2:22:23 p. m.
 
-
-
 RSOP datos para SCARLY\MELWIN en SCARLY : modo de inicio de sesión
 -------------------------------------------------------------------
 
@@ -489,16 +487,15 @@ Perfil móvil:             n/a
 Perfil local:                        C:\Users\USUARIO
 ¿Conectado a un vínculo de baja velocidad?: No
 
-
 CONFIGURACIÓN DE USUARIO
 -------------------------
-    
+
     Última vez que se aplicó la Directiva de grupo: 5/12/2026 a las 7:47:07 a. m.
     Directivas de grupo aplicadas desden/a
     Umbral del vínculo de baja velocidad de las Directivas de grupo:500 kbps
     Nombre de dominio:                   DESKTOP-UI2UI4L
     Tipo de dominio:                     WindowsNT 4
-    
+
     Objetos de directiva de grupo aplicados
     ----------------------------------------
         n/a
@@ -529,11 +526,11 @@ C:\Users\USUARIO>whoami /groups
 INFORMACIÓN DE GRUPO
 --------------------
 
-Nombre de grupo                                                  Tipo           SID          Atributos                                                               
+Nombre de grupo                                                  Tipo           SID          Atributos
 ================================================================ ============== ============ ========================================================================
 Everyone                                                         Grupo conocido S-1-1-0      Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
-NT AUTHORITY\Cuenta local y miembro del grupo de administradores Grupo conocido S-1-5-114    Grupo usado solo para denegar                                           
-BUILTIN\Administradores                                          Alias          S-1-5-32-544 Grupo usado solo para denegar                                           
+NT AUTHORITY\Cuenta local y miembro del grupo de administradores Grupo conocido S-1-5-114    Grupo usado solo para denegar
+BUILTIN\Administradores                                          Alias          S-1-5-32-544 Grupo usado solo para denegar
 BUILTIN\Usuarios                                                 Alias          S-1-5-32-545 Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
 NT AUTHORITY\INTERACTIVE                                         Grupo conocido S-1-5-4      Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado
 CONSOLE LOGON                                                    Grupo conocido S-1-2-1      Grupo obligatorio, Habilitado de manera predeterminada, Grupo habilitado

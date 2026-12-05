@@ -10,6 +10,6 @@ Servidor de archivos de la sala P2-2 (caso base) sobre Ubuntu Server 24.04 LTS. 
 | Integrante | Usuario de GitHub |
 |---|---|
 | Guzmán Guzmán, Melwin David | melwinguzman33-sys |
-| López, Jesús | pendiente |
+| López, Jesús | [JLopezAhumada](https://github.com/JLopezAhumada) |
 
 El repositorio no contiene contraseñas, llaves privadas ni copias de `/etc/shadow`.

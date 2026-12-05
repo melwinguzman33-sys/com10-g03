@@ -14,7 +14,7 @@ Scripts: [`scripts/`](https://github.com/melwinguzman33-sys/com10-g03/tree/main/
 | Campo | Grupo 03 |
 |---|---|
 | Grupo | 03 |
-| Integrantes | Guzmán Guzmán, Melwin David · melwinguzman33-sys<br>López, Jesús · usuario de GitHub pendiente (ver sección 9) |
+| Integrantes | Guzmán Guzmán, Melwin David · melwinguzman33-sys<br>López, Jesús · JLopezAhumada |
 | Caso | Base: servidor de archivos de la sala P2-2 (13 puestos Windows, 30 estudiantes, 1 docente) |
 | Servidor | com10-g03 · Ubuntu Server 24.04.5 LTS (kernel 6.8.0-149) · VirtualBox 7.2, 1 vCPU y 4 GB de RAM |
 | Repositorio | https://github.com/melwinguzman33-sys/com10-g03 |
@@ -648,7 +648,7 @@ melwin@com10-g03:~$
 | Integrante | Usuario GitHub | Secciones a cargo |
 |---|---|---|
 | Guzmán Guzmán, Melwin David | melwinguzman33-sys | 0, 2, 4, 6, 7 y 8 (servidor, permisos, auditoría, respaldo, repositorio) |
-| López, Jesús | pendiente | 1, 3 y 5 (plan de seguridad, privilegios y SSH, directivas de grupo) |
+| López, Jesús | JLopezAhumada | 1, 3 y 5 (plan de seguridad, privilegios y SSH, directivas de grupo) |
 
 ## 8 · Verificaciones de aceptación
 
@@ -667,7 +667,7 @@ melwin@com10-g03:~$
 
 ## 9 · Limitaciones y fuentes
 
-Jesús López aún no ha confirmado su usuario de GitHub, así que el repositorio no tiene commits suyos: debe quedar como colaborador y subir su sección con su propia cuenta. Las GPO no se crearon porque en la sala no se permite y el equipo propio no pertenece a un dominio; la sección 5 es diseño y E8 se leyó en una estación independiente. La VM sigue con 1 vCPU por el conflicto de VirtualBox con Hyper-V y las copias quedan en el mismo equipo físico. Siguiente paso: copia externa semanal y un dominio de prueba en la VM WServer.
+Jesús López (JLopezAhumada) fue invitado como colaborador el 05/12/2026 y su aporte con su propia cuenta queda pendiente a la fecha de este documento. Las GPO no se crearon porque en la sala no se permite y el equipo propio no pertenece a un dominio; la sección 5 es diseño y E8 se leyó en una estación independiente. La VM sigue con 1 vCPU por el conflicto de VirtualBox con Hyper-V y las copias quedan en el mismo equipo físico. Siguiente paso: copia externa semanal y un dominio de prueba en la VM WServer.
 
 - Canonical · Ubuntu Server documentation: <https://documentation.ubuntu.com/server/>
 - Ubuntu Manpages (noble) · setfacl(1): <https://manpages.ubuntu.com/manpages/noble/man1/setfacl.1.html>
